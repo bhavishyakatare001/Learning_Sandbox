@@ -1,6 +1,17 @@
+# Ignore extensionless files (compiled binaries)
+*
+!*/
+!*.*
+!Makefile
+!LICENSE
+!Dockerfile
+
+# Build outputs (must stay BELOW the block above)
 bin/
 *.out
 *.exe
+
+# Editor
 .vscode/
 
 # Program output

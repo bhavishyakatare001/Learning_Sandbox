@@ -74,14 +74,4 @@ float calculate ( int fac1 , int fac2 , int diff ){
     coefficient = (float) fac1 / ( fac2 * (diff) );
 
 return coefficient;    
-}
-
-
-
-
-
-
-
-
-
-
+} 

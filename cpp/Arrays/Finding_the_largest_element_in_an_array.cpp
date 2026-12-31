@@ -1,40 +1,49 @@
+
 #include <iostream>
+#include <climits>
 using namespace std;
 
-int main () {
+int main() {
 
-//  Variable declarations 
+    int size;
 
-    int largest = 0;
-    int second = 0;
-    int len = 0;
-    int temp = 0;
+    cout << "Enter the size of the array\n";
+    cin >> size;
 
-//  Creating an Array 
+    if (size < 2) {
+        cout << "Array must contain at least 2 elements";
+        return 0;
+    }
 
-    int numbers [5] = { 7 , 8 , 9 , 10 , 11};
- 
-    len = sizeof( numbers ) / sizeof( int );
+    int numbers[size];
 
-// Loop for comparison 
+    // Taking input
+    for (int i = 0; i < size; i++) {
+        cout << "Enter element " << i << ": ";
+        cin >> numbers[i];
+    }
 
-    for( int i = 0 ; i < len -1  ; i++ ){
+    int largest = INT_MIN;
+    int second = INT_MIN;
 
-        largest = numbers[i];
-        second = numbers[ i+1 ];
+    // Finding largest and second largest
+    for (int i = 0; i < size; i++) {
 
-        if ( largest < second ){
+        if (numbers[i] > largest) {
 
-            temp = largest;
-            largest = second;
-            second = temp;
+            second = largest;
+            largest = numbers[i];
 
         }
+        else if (numbers[i] > second && numbers[i] != largest) {
 
+            second = numbers[i];
 
-    }  
+        }
+    }
 
-    cout<<"The largest element in the array is "<<largest<<endl;
+    cout << "Largest element: " << largest << endl;
+    cout << "Second largest element: " << second << endl;
 
-return 0;
+    return 0;
 }
